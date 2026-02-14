@@ -1,0 +1,96 @@
+﻿<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Моей любимой ❤️</title>
+<style>
+body{
+  margin:0;
+  height:100vh;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:Arial, sans-serif;
+  background:linear-gradient(135deg,#ff5f7e,#ff9a9e);
+  color:white;
+}
+.container{
+  text-align:center;
+  background:rgba(0,0,0,0.25);
+  padding:40px;
+  border-radius:25px;
+  max-width:520px;
+  box-shadow:0 20px 40px rgba(0,0,0,0.3);
+}
+#loveBtn{
+  margin-top:20px;
+  padding:16px 40px;
+  font-size:20px;
+  border:none;
+  border-radius:40px;
+  background:#ff1744;
+  color:white;
+  cursor:pointer;
+  transition:0.3s;
+}
+#loveBtn:hover{
+  background:#ff0033;
+  transform:scale(1.05);
+}
+.hidden{display:none;}
+.heart{
+  position:fixed;
+  top:-20px;
+  font-size:24px;
+  animation:fall linear forwards;
+}
+@keyframes fall{
+  to{transform:translateY(110vh);} 
+}
+</style>
+</head>
+<body>
+<div class="container" id="mainContainer">
+<h1>С Днём Святого Валентина 💖</h1>
+<p id="intro">Нажми на кнопку, у меня для тебя кое‑что важное…</p>
+<button id="loveBtn">Нажми на меня ❤️</button>
+<p id="text" class="hidden">
+Я хочу, чтобы ты знала, как сильно ты для меня важна. 
+Ты делаешь мою жизнь ярче, наполняешь её смыслом и счастьем. 
+С тобой я чувствую себя самым счастливым человеком в мире. 
+Я люблю твою улыбку, твой голос и каждый момент рядом с тобой. 
+Я люблю тебя всем сердцем и хочу быть рядом всегда ❤️
+</p>
+</div>
+<script>
+// проверка ссылки, открывать только если файл называется ILOVEYOU.html
+const fileName = window.location.pathname.split('/').pop();
+const mainContainer = document.getElementById('mainContainer');
+if(fileName !== 'ILOVEYOU.html'){
+  document.body.innerHTML = '<h2 style="text-align:center; margin-top:50px; color:#ff1744;">Эта страница доступна только по ссылке ILOVEYOU.html</h2>';
+} else {
+  const btn = document.getElementById('loveBtn');
+  const text = document.getElementById('text');
+  const intro = document.getElementById('intro');
+
+  btn.addEventListener('click', function(){
+    btn.style.display = 'none';
+    intro.style.display = 'none';
+    text.classList.remove('hidden');
+    setInterval(createHeart, 200);
+  });
+
+  function createHeart(){
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.innerHTML = '❤️';
+    heart.style.left = Math.random()*100 + 'vw';
+    heart.style.animationDuration = (3+Math.random()*5)+'s';
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),8000);
+  }
+}
+</script>
+</body>
+</html>
